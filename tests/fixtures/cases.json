@@ -1,0 +1,233 @@
+{
+  "fixtureSet": "RFTrib official Java reference fixtures",
+  "status": "official_supported_subset_frozen_with_gaps",
+  "database": {
+    "flywaySchemaVersion": "0074",
+    "sha256": "4422794644e440c488fdc899449d72b7f5618583b1ef375c3dd35361e710e80d",
+    "generatedFromRepository": "ReceitaFederal/calculadora-rtc-regime-regular",
+    "generatedFromCommit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+    "generationCommand": "mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\\flyway-pro.conf --batch-mode --errors",
+    "generationResult": "74 migrations applied; database reports schema version v0074",
+    "ncm87033200ActiveOn2026-06-15": false,
+    "classification510002ActiveOn2026-01-01": false,
+    "previousLocalTestDatabase": {
+      "functionalVersion": "V0066",
+      "backendAvailableFileSha256": "6f2f6697604f22a4eeb2f99f0112cab3ae637aba900cc35304f818f1e8e25e9d",
+      "delphiRootFileSha256": "1c6c640677c2fbc0260ad2d11bdfd9e44a5d569890e7fe4aeb3cb0487e16bc4f",
+      "sameContent": false
+    },
+    "delphiRootFile": "calculadora.db",
+    "delphiRootFileSha256": "1c6c640677c2fbc0260ad2d11bdfd9e44a5d569890e7fe4aeb3cb0487e16bc4f",
+    "resolution": "Generated in the isolated official checkout from its committed Flyway scripts. The original Delphi database was not changed; the generated official database was opened read-only by integration tests."
+  },
+  "officialRepositories": {
+    "regimeRegularCommit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+    "simplesNacionalCommit": "a926d5a76095ac0295a6612a9a54db7ffead2396"
+  },
+  "execution": {
+    "status": "official_main_partial",
+    "runtime": {
+      "jdk": "25.0.5.1"
+    },
+    "simplesModule": {
+      "testClass": "Teste_SimplesNacionalCalculoService",
+      "testsRun": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "repository": "ReceitaFederal/calculadora-rtc-simples-nacional",
+      "commit": "a926d5a76095ac0295a6612a9a54db7ffead2396"
+    },
+    "backendModule": {
+      "testsAttempted": 3,
+      "passed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "status": "passed",
+      "repository": "ReceitaFederal/calculadora-rtc-regime-regular",
+      "commit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+      "testClasses": [
+        "Teste_000001_1",
+        "Teste_indicador_gRed_4_cst515",
+        "TesteRegressaoVariosItens"
+      ],
+      "readOnlyOfficialDatabase": true,
+      "notPresentInCurrentOfficialMain": [
+        "Teste_Regime_Simples_1",
+        "Teste_Regime_MEI_1",
+        "Teste_PercentualDiferimento_100_1"
+      ]
+    },
+    "reason": "Current official main passed the 20-test Simples calculation unit class and all three selected backend classes. The older local integration cases for Simples, MEI and diferimento are not present in the pinned official backend commit; the generated v0074 database also has no active records for NCM 87033200 on 2026-06-15 or classification 510002 on 2026-01-01."
+  },
+  "cases": [
+    {
+      "id": "regular-cst000-000001",
+      "input": "rftrib/tests/fixtures/inputs/regular_000001.json",
+      "inputSha256": "ed845dc12113643e1764ce9d08b326db51079f9a2e9223e8c8afc41d7fa4148a",
+      "sourceInput": "src/test/resources/entradas/calculoscorretos/Teste_000001_1.json",
+      "sourceInputSha256": "ed845dc12113643e1764ce9d08b326db51079f9a2e9223e8c8afc41d7fa4148a",
+      "sourceTest": "src/test/java/br/gov/serpro/rtc/testesintegracao/calculoscorretos/cbsibs/cclasstrib_000001/Teste_000001_1.java",
+      "sourceExpectations": "ValorBaseCalculoIBSCBS=200.00; CBS 0.90/1.80; IBS-UF 0.10/0.20; IBS-Mun 0.00/0.00.",
+      "executionStatus": "passed_official_main",
+      "expected": {
+        "base": "200.00",
+        "groupsPresent": ["CBS", "IBSUF", "IBSMun"],
+        "CBS": {"rate": "0.90", "value": "1.80"},
+        "IBSUF": {"rate": "0.10", "value": "0.20"},
+        "IBSMun": {"rate": "0.00", "value": "0.00"},
+        "itemTotal": null,
+        "itemTotalStatus": "not_asserted_by_source_test",
+        "errors": []
+      }
+    },
+    {
+      "id": "simples-nacional-cst000-000001",
+      "input": "rftrib/tests/fixtures/inputs/simples_nacional_000001.json",
+      "inputSha256": "846fabfc1bb010adf3a43d9a2b52cc2605a36ed319a8c5e6482f25d64030b5b7",
+      "sourceInput": "legacy_local_checkout/src/test/resources/entradas/calculoscorretos/Teste_Regime_Simples_1.json",
+      "sourceInputSha256": "919711682b035d795143be7d9ab2d17ad66e2f09247adafb97d6f619daaec917",
+      "sourceTest": "legacy_local_checkout/src/test/java/br/gov/serpro/rtc/testesintegracao/calculoscorretos/cbsibs/regime/Teste_Regime_Simples_1.java",
+      "sourceExpectations": "ValorBaseCalculoIBSCBS=1000.00; CBS 8.40/84.00; IBS-UF 4.00/40.00; IBS-Mun 0.00/0.00.",
+      "executionStatus": "not_in_current_official_main",
+      "previousLocalExecutionStatus": "blocked_ncm_not_found_87033200",
+      "expectedValuesAuthority": "legacy_local_checkout_assertions_not_verified_against_current_official_main",
+      "expected": {
+        "base": "1000.00",
+        "groupsPresent": ["CBS", "IBSUF", "IBSMun"],
+        "CBS": {"rate": "8.40", "value": "84.00"},
+        "IBSUF": {"rate": "4.00", "value": "40.00"},
+        "IBSMun": {"rate": "0.00", "value": "0.00"},
+        "itemTotal": null,
+        "itemTotalStatus": "not_asserted_by_source_test",
+        "errors": []
+      }
+    },
+    {
+      "id": "mei-cst000-000001",
+      "input": "rftrib/tests/fixtures/inputs/mei_000001.json",
+      "inputSha256": "aa9b64b206075adc215c88b371bec217a0aaa43e56caa9afc237bb9a1baf0710",
+      "sourceInput": "legacy_local_checkout/src/test/resources/entradas/calculoscorretos/Teste_Regime_MEI_1.json",
+      "sourceInputSha256": "6e85e0e9b4531f9c67eacf2663295926777d5c6b0dfd1c15a6319edf2681284f",
+      "sourceTest": "legacy_local_checkout/src/test/java/br/gov/serpro/rtc/testesintegracao/calculoscorretos/cbsibs/regime/Teste_Regime_MEI_1.java",
+      "sourceExpectations": "ValorBaseCalculoIBSCBS=1000.00; CBS 8.40/84.00; IBS-UF 4.00/40.00; IBS-Mun 0.00/0.00.",
+      "executionStatus": "not_in_current_official_main",
+      "previousLocalExecutionStatus": "blocked_ncm_not_found_87033200",
+      "expectedValuesAuthority": "legacy_local_checkout_assertions_not_verified_against_current_official_main",
+      "expected": {
+        "base": "1000.00",
+        "groupsPresent": ["CBS", "IBSUF", "IBSMun"],
+        "CBS": {"rate": "8.40", "value": "84.00"},
+        "IBSUF": {"rate": "4.00", "value": "40.00"},
+        "IBSMun": {"rate": "0.00", "value": "0.00"},
+        "itemTotal": null,
+        "itemTotalStatus": "not_asserted_by_source_test",
+        "errors": []
+      }
+    },
+    {
+      "id": "simples-unit-crt1-tprbsn1",
+      "input": "rftrib/tests/fixtures/inputs/simples_unit_crt1_tpRBSN1.json",
+      "inputSha256": "73b78f97cd357ea45311b4b4a3a0b4fc1fbb050a8c547972afc582055f701dae",
+      "sourceInput": "in-memory values constructed by Teste_SimplesNacionalCalculoService.insumoPadrao(regimeCrt1(), 1)",
+      "sourceTest": "src/test/java/br/gov/serpro/rtc/testesunitarios/simplesnacional/Teste_SimplesNacionalCalculoService.java#caso01_crt1_tpRBSN1",
+      "sourceExpectations": "vBC=1000.00; pIBSSN=1.25; vIBSSN=12.50; pCBSSN=2.75; vCBSSN=27.50; pendências=0.00; totalItem=40.00.",
+      "executionStatus": "passed_in_official_main_unit_suite",
+      "expected": {
+        "vRBSNitem": "1000.00",
+        "vBC": "1000.00",
+        "pIBSSN": "1.25",
+        "vIBSSN": "12.50",
+        "vIBSPendSusp": "0.00",
+        "pCBSSN": "2.75",
+        "vCBSSN": "27.50",
+        "vCBSPendSusp": "0.00",
+        "totalItem": "40.00",
+        "errors": []
+      }
+    },
+    {
+      "id": "simples-unit-crt2-compra-uniao",
+      "input": "rftrib/tests/fixtures/inputs/simples_unit_crt2_compra_uniao.json",
+      "inputSha256": "b1154156dd14a0fb0aca4e0fcfdfec6357c06dc103390f3b411b13bcb4788ab6",
+      "sourceInput": "in-memory values constructed by Teste_SimplesNacionalCalculoService.insumo(regimeCrt2(), 1, 1000.00, 0.00, 1.25, 2.75, 1, null)",
+      "sourceTest": "src/test/java/br/gov/serpro/rtc/testesunitarios/simplesnacional/Teste_SimplesNacionalCalculoService.java#compraGovUniao_crt2_usaPIbsApenasComoInsumoDaTransformacao",
+      "sourceExpectations": "Campos IBS suprimidos; pCBSSN=4.00 e vCBSSN=40.00.",
+      "executionStatus": "passed_in_official_main_unit_suite",
+      "expected": {
+        "groupsPresent": ["TributosSimples"],
+        "pIBSSN": null,
+        "vIBSSN": null,
+        "pCBSSN": "4.00",
+        "vCBSSN": "40.00",
+        "errors": []
+      }
+    },
+    {
+      "id": "simples-unit-crt3-tpregime2-tprbsn1",
+      "input": "rftrib/tests/fixtures/inputs/simples_unit_crt3_tpRegime2.json",
+      "inputSha256": "8a933cc073778a1eb32aec40e1967d03e99b2a19c27c5808d6e8e642066dbf1d",
+      "sourceInput": "in-memory values constructed by Teste_SimplesNacionalCalculoService.insumoPadrao(regimeCrt3TpRegime2(), 1)",
+      "sourceTest": "src/test/java/br/gov/serpro/rtc/testesunitarios/simplesnacional/Teste_SimplesNacionalCalculoService.java#caso11_crt3tpReg2_tpRBSN1_tudoPendenteSuspenso",
+      "sourceExpectations": "vIBSSN=0.00; vIBSPendSusp=12.50; vCBSSN=0.00; vCBSPendSusp=27.50.",
+      "executionStatus": "passed_in_official_main_unit_suite",
+      "expected": {
+        "vIBSSN": "0.00",
+        "vIBSPendSusp": "12.50",
+        "vCBSSN": "0.00",
+        "vCBSPendSusp": "27.50",
+        "errors": []
+      }
+    },
+    {
+      "id": "backend-indicator-gred-cst515",
+      "input": "rftrib/tests/fixtures/inputs/backend_indicador_gred_cst515.json",
+      "inputSha256": "051dffcee25f2b699ca2a1c7e5693f971481542f787a60899e7cbdbfad4daed1",
+      "sourceInput": "src/test/resources/entradas/indicadores/Teste_indicador_gRed_4_cst515.json",
+      "sourceInputSha256": "051dffcee25f2b699ca2a1c7e5693f971481542f787a60899e7cbdbfad4daed1",
+      "sourceTest": "src/test/java/br/gov/serpro/rtc/testesintegracao/indicadores/Teste_indicador_gRed_4_cst515.java",
+      "sourceExpectations": "CBS, IBS-UF e IBS-Mun contêm gRed e gDif; pRedAliq CBS > 0 e pAliqEfet presente.",
+      "executionStatus": "passed_official_main",
+      "expected": {
+        "groupsPresent": ["CBS.gRed", "CBS.gDif", "IBSUF.gRed", "IBSUF.gDif", "IBSMun.gRed", "IBSMun.gDif"],
+        "CBS.gRed.pRedAliq": "greater_than_zero",
+        "CBS.gRed.pAliqEfet": "not_null",
+        "errors": []
+      }
+    },
+    {
+      "id": "backend-regression-varios-itens-2027",
+      "input": "rftrib/tests/fixtures/inputs/backend_varios_itens_2027.json",
+      "inputSha256": "49a98aef16f35443a4a78bcb5f727d4ab8f41b739ddd520515f719fccad8024f",
+      "sourceInput": "src/test/resources/entradas/calculoscorretos/varios_itens/Teste_Varios_Itens.json",
+      "sourceInputSha256": "49a98aef16f35443a4a78bcb5f727d4ab8f41b739ddd520515f719fccad8024f",
+      "sourceTest": "src/test/java/br/gov/serpro/rtc/testesintegracao/calculoscorretos/regressao/TesteRegressaoVariosItens.java",
+      "sourceOutput": "src/test/resources/saidas/Teste_Varios_Itens.json",
+      "sourceOutputSha256": "8dfd534873c1d201447d8621dba0a889427bbff1db16d3dd836734c4046533d0",
+      "expectedOutput": "rftrib/tests/fixtures/outputs/backend_varios_itens_2027.json",
+      "expectedOutputSha256": "8dfd534873c1d201447d8621dba0a889427bbff1db16d3dd836734c4046533d0",
+      "sourceExpectations": "Full JSON result equals the Java gabarito, excluding memoriaCalculo and calculoSimulado.",
+      "executionStatus": "passed_official_main_full_output_regression",
+      "expected": {
+        "comparison": "complete_json",
+        "differences": 0,
+        "errors": []
+      }
+    }
+  ],
+  "additionalBackendChecks": [
+    {
+      "test": "Teste_PercentualDiferimento_100_1",
+      "result": "not_in_current_official_main",
+      "previousLocalResult": "blocked_before_calculation_classification_not_found",
+      "previousLocalException": "ClassificacaoTributariaNaoEncontradaException: classification 510002 not found for 2026-01-01"
+    }
+  ],
+  "limitations": [
+    "The current official regime-regular commit contains no integration tests named Teste_Regime_Simples_1, Teste_Regime_MEI_1 or Teste_PercentualDiferimento_100_1; those names came from the older local checkout.",
+    "The generated official v0074 database has no NCM 87033200 active on 2026-06-15 and no classification 510002 active on 2026-01-01.",
+    "The current official Simples Nacional calculation unit suite covers CRT 1, CRT 2 and CRT 3, but no MEI integration fixture was found in either current official repository.",
+    "Current official main provides three passing backend integration oracles and a passing 20-test Simples calculation unit class; broader RFTrib regime parity is not yet demonstrated."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "simulationOnly": true,
+  "notice": "TEST ONLY. Replace with an approved CNAE-to-cAtivSN source before production use.",
+  "mappings": [
+    {
+      "cnae": "SIMULADO-CNAE-VALIDO-001",
+      "cAtivSN": "SIMULADO-CATIVSN-001",
+      "activityStatus": "VALIDA"
+    },
+    {
+      "cnae": "SIMULADO-CNAE-SEM-ATIVIDADE-002",
+      "cAtivSN": null,
+      "activityStatus": "AUSENTE",
+      "reason": "Synthetic test case: no activity mapping."
+    }
+  ]
+}

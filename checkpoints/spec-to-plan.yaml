@@ -1,0 +1,99 @@
+metadata:
+  generated: "2026-12-01"
+  source_spec: "Solicitações do usuário nesta conversa; requisitos complementares em ../REQUISITOS_NEGOCIO_AMBIENTE.md"
+  supporting_analysis:
+    - "../docs/correcoes/analise_comparativa_delphi_java_2026-11-19.md"
+    - "../docs/correcoes/auditoria_geral_projeto_2026-11-27.md"
+  target_plan: "rftrib/plan.md"
+
+summary:
+  total_requirements: 5
+  covered_requirements: 5
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Isolar baseline e implementação nova em rftrib sem alterar os fontes originais."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Contrato simplificado e critérios de aceite"
+      items:
+        - item_id: "1.1"
+          description: "Inventariar a API que não pode quebrar."
+      additional_items: ["2.1", "6.1", "8.2"]
+    notes: "As cópias baseline foram criadas antes da implementação."
+  - req_id: "REQ-002"
+    req_description: "Preservar o contrato simplificado de entrada e as chamadas existentes."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-6"
+      phase_name: "Fachada e integração sem quebra de chamadas"
+      items:
+        - item_id: "1.1"
+          description: "Inventariar a API que não pode quebrar."
+        - item_id: "6.1"
+          description: "Criar adaptador de entrada e saída."
+        - item_id: "6.2"
+          description: "Integrar gradualmente atrás da API atual."
+    notes: "Sem novos parâmetros obrigatórios para os chamadores."
+  - req_id: "REQ-003"
+    req_description: "Alinhar comportamentos suportados aos projetos oficiais Java e à mesma base."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Regime regular"
+      items:
+        - item_id: "1.2"
+          description: "Congelar cenários de referência e erros esperados."
+        - item_id: "2.1"
+          description: "Implementar repositórios e contrato de banco."
+        - item_id: "3.1"
+          description: "Classificação, alíquotas e base."
+        - item_id: "3.2"
+          description: "Cálculo CBS/IBS/IS e tratamentos."
+        - item_id: "4.1"
+          description: "Motor Simples independente do adapter legado."
+        - item_id: "5.1"
+          description: "IS e validações fiscais."
+        - item_id: "7.1"
+          description: "Harness confiável e regressões."
+    notes: "Inclui regra explícita para não inventar comportamento ausente no upstream."
+  - req_id: "REQ-004"
+    req_description: "Manter compatibilidade Delphi 10.2, 10.3 e 10.4."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-7"
+      phase_name: "Paridade, compilação e documentos fiscais"
+      items:
+        - item_id: "2.2"
+          description: "Decimal, arredondamento e expressões."
+        - item_id: "7.2"
+          description: "Matriz Delphi e XML."
+    notes: "Compilação real em cada versão é gate de aceite."
+  - req_id: "REQ-005"
+    req_description: "Validar regimes e módulos com casos executados, resultados e XML, sem falsos positivos."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-7"
+      phase_name: "Paridade, compilação e documentos fiscais"
+      items:
+        - item_id: "1.2"
+          description: "Congelar cenários de referência e erros esperados."
+        - item_id: "7.1"
+          description: "Harness confiável e regressões."
+        - item_id: "7.2"
+          description: "Matriz Delphi e XML."
+        - item_id: "8.1"
+          description: "Piloto e rollback."
+    notes: "O harness deve exigir quantidade de casos executados maior que zero."
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Não há feature spec autônoma; os IDs REQ foram derivados das solicitações explícitas do usuário e dos requisitos do projeto."

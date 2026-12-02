@@ -1,0 +1,7 @@
+{
+  "inbox_offset": null,
+  "inbox_lines_processed": 5,
+  "seen_ids": [706, 715, 718, 727, 749],
+  "last_poll": "2026-12-01T22:05:00Z",
+  "note": "inbox_offset em bytes a preencher quando shell disponível; ids vistos e contagem de linhas garantem retomada sem reprocessar."
+}

@@ -1,0 +1,28 @@
+{
+  "engine": "codigo-fonte-simples-nacional",
+  "mode": "in_memory_unit_test",
+  "regime": {
+    "crt": 1,
+    "tpRegimeIBSCBS": null,
+    "geraIbs": true,
+    "destinoDevido": "DEVIDO",
+    "destinoPendenteSuspenso": "PENDENTE_SUSPENSO"
+  },
+  "tipoReceitaBruta": {
+    "codigo": 1,
+    "fatorReceita": "1.0",
+    "compoeReceita": true,
+    "pendenteSuspenso": false,
+    "exigeAliquota": true,
+    "vedadoNaoTributavel": true
+  },
+  "insumo": {
+    "atividadeSimplesValida": true,
+    "baseCalculo": "1000.00",
+    "valorImpostoSeletivo": "0.00",
+    "pIBSSN": "1.25",
+    "pCBSSN": "2.75",
+    "tipoEnteGovernamental": null,
+    "fatorTransicao": null
+  }
+}

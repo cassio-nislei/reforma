@@ -1,0 +1,3 @@
+{"ts":"2026-12-01T22:05:00Z","event":"relay_start","peer":"claude-yn1bst","role":"analyst rftrib","scope":"docs/correcoes/analise_rftrib_lacunas_2026-12-01.md + rftrib/.peers-relay/ (session-local)"}
+{"ts":"2026-12-01T22:05:30Z","event":"inbox_backlog_processed","count":5,"ids":[706,715,718,727,749],"from":["claude-jvy53y","claude-jvy53y","claude-7qgsvl","claude-jvy53y","claude-jvy53y"],"action":"registrado; retroativo — suplantado pelo fluxo (749: docs/PLANNING.md ja fatiado); sem resposta automatica; 718 CLAIM planner registrado"}
+{"ts":"2026-12-01T22:06:00Z","event":"check_messages_unavailable","reason":"classificador de seguranca temporariamente indisponivel","fallback":"inbox em disco processada (caminho primario); nova tentativa no proximo ciclo"}

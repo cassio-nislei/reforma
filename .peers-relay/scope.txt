@@ -1,0 +1,7 @@
+Papel: analyst
+Sessão principal: auditoria dos Markdowns de rftrib/ e da raiz do repositório para mapear lacunas do plano RFTrib e subsidiar o planner.
+Leitura: livre em rftrib/ e nos Markdowns da raiz e docs/.
+Escrita prevista: somente um relatório próprio em docs/correcoes/, após CLAIM nominal, e arquivos session-local em rftrib/.peers-relay/.
+Não editar implementação, baseline, snapshots, docs/ROLES.md, docs/PLANNING.md ou docs/LOCKS.md.
+CLAIMs de código não colidem com esta auditoria; CLAIMs de relatório em docs/correcoes/ devem ser escalados se houver mesmo nome de arquivo.
+Decisões de prioridade, novo escopo e coordenação de execução devem ser escaladas à sessão principal.

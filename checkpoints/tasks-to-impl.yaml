@@ -1,0 +1,638 @@
+metadata:
+  generated: "2026-12-01"
+  source_tasks: "rftrib/plan.md"
+  last_updated: "2026-12-01"
+
+summary:
+  total_tasks: 21
+  completed_tasks: 13
+  in_progress_tasks: 2
+  pending_tasks: 4
+  blocked_tasks: 2
+  completion_percentage: 61.90
+
+tasks:
+  - task_id: "T001"
+    description: "Registrar assinaturas, DTOs e chamadas simplificadas."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/compatibility-contract.md"
+          changes:
+            - change_type: "added"
+              description: "Inventaria records, overloads, callsites, invariantes e lacunas de informação."
+        - file: "rftrib/plan.md"
+          changes:
+            - change_type: "modified"
+              description: "Marca T001 como concluída."
+    verification:
+      build_passed: null
+      test_results:
+        command: "Não aplicável: tarefa documental."
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Revisão estática das declarações e dos callsites listados; nenhum fonte Delphi foi alterado."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-001", "REQ-002"]
+      full_trace: "REQ-001,REQ-002 -> Phase-1.1 -> T001 -> rftrib/compatibility-contract.md"
+  - task_id: "T002"
+    description: "Congelar fixtures Java independentes e metadados da base."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/tests/fixtures/cases.json"
+          changes:
+            - change_type: "added"
+              description: "Registra commits oficiais, base Flyway v0074, hashes verificados, execução JDK 25 e lacunas upstream."
+        - file: "rftrib/tests/fixtures/inputs/"
+          changes:
+            - change_type: "added"
+              description: "Inclui entradas backend byte a byte da main oficial e três cenários unitários Simples do projeto oficial."
+        - file: "rftrib/tests/fixtures/outputs/backend_varios_itens_2027.json"
+          changes:
+            - change_type: "added"
+              description: "Cópia byte a byte do gabarito corrente da main oficial para regressão completa multi-item."
+    verification:
+      build_passed: null
+      test_results:
+        command: "JDK 25.0.5.1: .\\mvnw.cmd --batch-mode -Dtest=Teste_SimplesNacionalCalculoService test (official simples) and .\\mvnw.cmd --batch-mode -Dtest=Teste_000001_1,Teste_indicador_gRed_4_cst515,TesteRegressaoVariosItens test (official backend); Flyway v0074 database read-only."
+        passed: 23
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Within the user-approved official-supported subset, 20 Simples unit tests and 3 backend integration tests passed. Current official fixtures and the full multi-item output were refreshed byte-for-byte. T002 is complete for this subset; MEI integration and the historical diferimento scenario remain explicitly unverified, so this is not full parity."
+    upstream_trace:
+      plan_item: "1.2"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-1.2 -> T002 -> rftrib/tests/fixtures/cases.json"
+  - task_id: "T003"
+    description: "Implementar repositório somente leitura e parametrizado."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBRepositorio.pas"
+          changes:
+            - change_type: "added"
+              description: "Abre SQLite explicitamente em ReadOnly, valida caminho e SQL, expõe consultas parametrizadas e lê a versão."
+            - change_type: "modified"
+              description: "Registra units de inicialização FireDAC necessárias para funcionamento em runtime."
+        - file: "rftrib/tests/TesteRFTRIBRepositorio.dpr"
+          changes:
+            - change_type: "added"
+              description: "Testa leitura da versão, bind de parâmetro e rejeição de UPDATE."
+            - change_type: "modified"
+              description: "Inclui FireDAC.Stan.Param para eliminar hints de compilação."
+        - file: "rftrib/plan.md"
+          changes:
+            - change_type: "modified"
+              description: "Marca T003 como concluída após build e execução."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 compiler 35.0; TesteRFTRIBRepositorio.exe executado contra cópia isolada da base oficial v0074."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "PASS: versão lida, consulta parametrizada executada e tentativa de escrita rejeitada. O runtime SQLite foi carregado do Delphi 11."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-2.1 -> T003 -> rftrib/src/uRFTRIBRepositorio.pas + rftrib/tests/TesteRFTRIBRepositorio.dpr"
+  - task_id: "T004"
+    description: "Completar decimal/arredondamento e regressões."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBDecimal.pas"
+          changes:
+            - change_type: "added"
+              description: "Disponibiliza decimal textual independente de locale, precisão interna de 8 casas e HALF_EVEN com tipos RFTRIB isolados."
+            - change_type: "modified"
+              description: "Usa CharInSet/Pos para eliminar warnings de conversão WideChar em sets."
+        - file: "rftrib/tests/TesteRFTRIBDecimal.dpr"
+          changes:
+            - change_type: "added"
+              description: "Cobre empates HALF_EVEN positivos/negativos, divisão, formatação e divisão por zero."
+        - file: "rftrib/plan.md"
+          changes:
+            - change_type: "modified"
+              description: "Marca T004 concluída após build limpo e execução da regressão."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 compiler 35.0: dcc32 -B -Q TesteRFTRIBDecimal.dpr; executar TesteRFTRIBDecimal.exe."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Compilação sem warnings. A suíte confirmou precisão de 8 casas, HALF_EVEN em empates e formatos monetário/alíquota/quantidade; divisão por zero gera exceção específica."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-003", "REQ-004", "REQ-005"]
+      full_trace: "REQ-003,REQ-004,REQ-005 -> Phase-2.2 -> T004 -> rftrib/src/uRFTRIBDecimal.pas + rftrib/tests/TesteRFTRIBDecimal.dpr"
+  - task_id: "T005"
+    description: "Implementar/validar avaliação das expressões necessárias."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBAvaliadorExpressao.pas"
+          changes:
+            - change_type: "added"
+              description: "Implementa parser aritmético com precedência, parênteses, variáveis, Decimal128 na divisão e arredondamento final de 8 casas."
+            - change_type: "modified"
+              description: "Rejeita expressão vazia, variável ausente, sintaxe inválida e divisão por zero com erros explícitos."
+        - file: "rftrib/src/uRFTRIBDecimal.pas"
+          changes:
+            - change_type: "modified"
+              description: "Adiciona operações decimais exatas e divisão Decimal128 necessárias para reproduzir o avaliador Java."
+        - file: "rftrib/tests/TesteRFTRIBAvaliadorExpressao.dpr"
+          changes:
+            - change_type: "added"
+              description: "Cobre expressões identificadas na base oficial v0074, precedência, precisão, variáveis, erros e overflow."
+        - file: "rftrib/plan.md"
+          changes:
+            - change_type: "modified"
+              description: "Marca T005 concluída após build e execução da suíte focada."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 compiler 35.0: dcc32 -B -Q TesteRFTRIBAvaliadorExpressao.dpr; executar TesteRFTRIBAvaliadorExpressao.exe."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "A suíte validou expressões coletadas das colunas TRTR_EXPRESSAO_* da base oficial v0074 e o caso 1/3*3, que difere quando cada operação é arredondada prematuramente."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-003", "REQ-004", "REQ-005"]
+      full_trace: "REQ-003,REQ-004,REQ-005 -> Phase-2.2 -> T005 -> rftrib/src/uRFTRIBAvaliadorExpressao.pas + rftrib/tests/TesteRFTRIBAvaliadorExpressao.dpr"
+  - task_id: "T006"
+    description: "Implementar resolução data-driven de CST, classificação e alíquotas."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBClassificacao.pas"
+          changes:
+            - change_type: "added"
+              description: "Consulta cClassTrib, CST, tipo de alíquota e indicadores por tributo/data; calcula alíquota padrão a partir de referência e recorte geográfico."
+            - change_type: "modified"
+              description: "Falha explicitamente para classificação, alíquota, vigência, localização ou forma de aplicação inconsistentes."
+        - file: "rftrib/tests/TesteRFTRIBClassificacao.dpr"
+          changes:
+            - change_type: "added"
+              description: "Valida classificação, CST, vigência e alíquotas da base oficial; exercita ACRESCIMO, DECRESCIMO, SUBSTITUICAO e alíquota negativa em cópia temporária."
+        - file: "rftrib/plan.md"
+          changes:
+            - change_type: "modified"
+              description: "Marca T006 concluída após build e regressões focadas."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 compiler 35.0: dcc32 -B -Q TesteRFTRIBClassificacao.dpr; executar contra cópia isolada da base oficial v0074."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "A classificação 000001 retornou CST 000, tipo e indicadores oficiais em 2026; alíquotas de referência CBS/IBS-UF/IBS-Mun foram 0.9/0.1/0. A data fora de vigência falhou explicitamente. A base oficial não contém linhas ALIQUOTA_PADRAO, então as formas foram validadas em cópia temporária com dados sintéticos; a base oficial permaneceu inalterada."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-3.1 -> T006 -> rftrib/src/uRFTRIBClassificacao.pas + rftrib/tests/TesteRFTRIBClassificacao.dpr"
+
+  - task_id: "T007"
+    description: "Implementar cálculo da base por componentes, documento, natureza e vigência."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBBaseCalculo.pas"
+          changes:
+            - change_type: "added"
+              description: "Implementa catálogo dos 15 componentes, bases RG/IS/SN, vigência, natureza, tipo de documento e avisos."
+        - file: "rftrib/tests/TesteRFTRIBBaseCalculo.dpr"
+          changes:
+            - change_type: "added"
+              description: "Cobre composição para 2026/2027/2033, bem/serviço, NF-e/NFC-e, aviso, erro de documento e HALF_EVEN."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 compiler 35.0: dcc32 -B -Q TesteRFTRIBBaseCalculo.dpr; executar TesteRFTRIBBaseCalculo.exe."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Compilação e console focado passaram. A lógica do catálogo está ancorada na unit Delphi baseline que reflete BaseCalculoUnificadaService.java; a base oficial v0074 não foi necessária nem usada neste teste. Delphi 10.2–10.4 permanece sem validação."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-3.1 -> T007 -> rftrib/src/uRFTRIBBaseCalculo.pas + rftrib/tests/TesteRFTRIBBaseCalculo.dpr"
+  - task_id: "T008"
+    description: "Implementar o núcleo de cálculo por item de CBS/IBS do regime regular."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBRegimeRegular.pas"
+          changes:
+            - change_type: "added"
+              description: "Calcula a base e os valores CBS/IBS por item a partir de classificações/alíquotas previamente resolvidas; rejeita insumos ausentes ou negativos."
+        - file: "rftrib/tests/TesteRFTRIBRegimeRegular.dpr"
+          changes:
+            - change_type: "added"
+              description: "Cobre o cenário regular CST 000/cClassTrib 000001 e quatro casos de erro, omissão de grupo e arredondamento."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 Win32 compiler 35.0: compilar TesteRFTRIBRegimeRegular.dpr e executar TesteRFTRIBRegimeRegular.exe."
+        passed: 5
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Compilação e cinco casos passaram na validação original do núcleo por item. T009 agora adiciona redução quando o percentual já foi resolvido; os demais tratamentos ainda permanecem pendentes."
+    upstream_trace:
+      plan_item: "3.2"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-3.2 -> T008 -> rftrib/src/uRFTRIBRegimeRegular.pas + rftrib/tests/TesteRFTRIBRegimeRegular.dpr"
+  - task_id: "T011"
+    description: "Implementar cálculo Simples para o subconjunto oficial comprovado."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBSimplesNacional.pas"
+          changes:
+            - change_type: "added"
+              description: "Implementa cálculo puro por item com regime/tipo de receita resolvidos, valores pendentes, arredondamento e transformação de compra governamental."
+        - file: "rftrib/tests/TesteRFTRIBSimplesNacional.dpr"
+          changes:
+            - change_type: "added"
+              description: "Executa fixtures oficiais unitários de CRT 1, CRT 2 e CRT 3 e compara campos e valores publicados."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 compiler 35.0: dcc32 -B -Q TesteRFTRIBSimplesNacional.dpr; executar com rftrib/tests/fixtures."
+        passed: 3
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "As três fixtures oficiais unitárias passaram. A unit é um motor puro e exige insumos/configuração previamente resolvidos; resolução de cadastros/roteamento é T012. Não há fixture de integração MEI na main oficial corrente; isso não comprova paridade MEI."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-4.1 -> T011 -> rftrib/src/uRFTRIBSimplesNacional.pas + rftrib/tests/TesteRFTRIBSimplesNacional.dpr"
+  - task_id: "T012"
+    description: "Implementar roteamento CRT/tpRegimeIBSCBS e resultado somente receita."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBRegime.pas"
+          changes:
+            - change_type: "added"
+              description: "Roteia CRT 1/2/3 no subconjunto comprovado, identifica somente receita, rejeita configurações ausentes/incoerentes e mantém MEI explicitamente fora do cálculo."
+        - file: "rftrib/tests/TesteRFTRIBRegime.dpr"
+          changes:
+            - change_type: "added"
+              description: "Testa roteamento de CRT/tpRegimeIBSCBS, SOMENTE_RECEITA e erros explícitos."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 Win32 compiler 35.0: compilar TesteRFTRIBRegime.dpr e executar com rftrib/tests/fixtures."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Compilação sem warnings e console passou. O console T011 também foi executado pelo agente após a mudança e os três fixtures CRT 1/2/3 passaram. Nenhuma fonte/projeto Java foi alterado ou executado."
+    upstream_trace:
+      plan_item: "4.2"
+      requirements: ["REQ-002", "REQ-003", "REQ-005"]
+      full_trace: "REQ-002,REQ-003,REQ-005 -> Phase-4.2 -> T012 -> rftrib/src/uRFTRIBRegime.pas + rftrib/tests/TesteRFTRIBRegime.dpr"
+  - task_id: "T013"
+    description: "Integrar cálculo de IS e validações sem fallback silencioso."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBIS.pas"
+          changes:
+            - change_type: "added"
+              description: "Resolve incidência, alíquotas, classificação e expressões de IS com erros explícitos para dados ausentes."
+        - file: "rftrib/src/uRFTRIBValidacao.pas"
+          changes:
+            - change_type: "added"
+              description: "Expõe validações específicas de tipo de documento, alíquota ad rem e quantidade/unidade."
+        - file: "rftrib/tests/TesteRFTRIBISValidacao.dpr"
+          changes:
+            - change_type: "added"
+              description: "Cobre validação ad rem, aplicabilidade por NCM e erro de entrada."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 Win32 compiler 35.0: compilar TesteRFTRIBISValidacao.dpr e executar com calculadora.db."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Build e console focado passaram com calculadora.db; a conexão é somente leitura. Falhas SQL/configuração propagam como exceções, não como ausência de IS."
+    upstream_trace:
+      plan_item: "5.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-5.1 -> T013 -> rftrib/src/uRFTRIBIS.pas + rftrib/src/uRFTRIBValidacao.pas"
+  - task_id: "T014"
+    description: "Validar os módulos NFS-e/NBS e pedágio dentro do subconjunto com contrato verificável."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "rftrib/src/uRFTRIBNFSePedagio.pas"
+          changes:
+            - change_type: "added"
+              description: "Implementa a base NFS-e e rateio/totalizadores de pedágio; NBS permanece explicitamente não verificado."
+        - file: "rftrib/tests/TesteRFTRIBNFSePedagio.dpr"
+          changes:
+            - change_type: "added"
+              description: "Cobre base, regras de vigência, rateio de pedágio e sinaliza a lacuna NBS."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Delphi 11 Win32 compiler 35.0: compilar e executar TesteRFTRIBNFSePedagio.dpr."
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Console passou; três warnings W1050 vêm da unit legada uRTCDecimal.pas. NBS continua sem integração/verificação comprovada e não é alegado como suportado."
+    upstream_trace:
+      plan_item: "5.2"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-5.2 -> T014 -> rftrib/src/uRFTRIBNFSePedagio.pas + rftrib/tests/TesteRFTRIBNFSePedagio.dpr"
+  - task_id: "T017"
+    description: "Endurecer o harness de paridade."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "paridade/teste_paridade_delphi_java.py"
+          changes:
+            - change_type: "modified"
+              description: "Falha em projetos/compilações/execuções/resultados ausentes e não aceita resultados demo como evidência."
+        - file: "paridade/test_parity_harness.py"
+          changes:
+            - change_type: "added"
+              description: "Adiciona regressões para compilação Delphi falha, executável ausente, zero casos, ausência de resultados Java, status Surefire e modo demo."
+    verification:
+      build_passed: null
+      test_results:
+        command: "python -m unittest paridade.test_parity_harness -v"
+        passed: 8
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "O harness agora não aceita saída vazia nem baterias presumidas como sucesso; modo demo retorna código diferente de zero. Oito testes focados passaram."
+    upstream_trace:
+      plan_item: "7.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003,REQ-005 -> Phase-7.1 -> T017 -> paridade/teste_paridade_delphi_java.py + paridade/test_parity_harness.py"
+in_progress_details:
+  - task_id: "T009"
+    description: "Cobrir tratamentos fiscais e IS com casos independentes."
+    implemented:
+      - "Aplica o percentual de redução informado sobre a alíquota nominal de CBS, IBS-UF e IBS-Mun, expondo percentual de redução e alíquota efetiva no resultado."
+      - "Valida a compatibilidade da redução com o indicador da classificação, exige percentual resolvido e rejeita percentuais fora de 0 a 100."
+      - "Preserva a presença do grupo quando a alíquota efetiva chega a zero."
+      - "Resolve cClassTrib por NCM exato e rejeita NCM ausente ou ambíguo."
+      - "Resolve percentual de redução por cClassTrib, tributo e vigência; valida permissão e faixa de 0 a 100."
+      - "Resolve pDif/vDif pelas expressões vigentes da base e calcula o valor diferido por tributo."
+    remaining:
+      - "Implementar e testar monofasia, desoneração, compra governamental e cenários adicionais de IS com oráculo detalhado."
+      - "Integrar os lookups e cálculos na fachada simplificada sem defaults fiscais."
+    files:
+      - "rftrib/src/uRFTRIBClassificacao.pas"
+      - "rftrib/tests/TesteRFTRIBClassificacao.dpr"
+      - "rftrib/src/uRFTRIBRegimeRegular.pas"
+      - "rftrib/tests/TesteRFTRIBRegimeRegular.dpr"
+      - "rftrib/tests/fixtures/outputs/backend_varios_itens_2027.json"
+      - "rftrib/src/uRFTRIBSaida.pas"
+      - "rftrib/tests/TesteRFTRIBSaida.dpr"
+      - "rftrib/src/uRFTRIBPersistencia.pas"
+      - "rftrib/tests/TesteRFTRIBPersistencia.dpr"
+      - "rftrib/sql/create_rftrib_nfe_item_firebird.sql"
+    verification: "Delphi 11 Win32: passaram os consoles de classificação, regime regular, saída e persistência. A base local V0066 foi consultada; regressões cobrem lookup NCM, redução vigente e CST 515 com diferimento. A fixture oficial CST 011/cClassTrib 011001 valida redução e alíquota efetiva."
+  - task_id: "T010"
+    description: "Concluir grupos, totalizadores CBS/IBS/IS e persistência da saída fiscal."
+    implemented:
+      - "Agregação Delphi dos valores CBS/IBS, soma da base e preservação dos grupos publicados."
+      - "Rejeição explícita de saída sem itens e de dados associados a grupo marcado ausente."
+      - "Agregação IS separada por item e inclusão do total IS no total de tributos."
+      - "Persistência FireDAC por documento/item, com substituição transacional, grupos ausentes gravados como NULL e representação decimal textual."
+      - "Validação de entrada antes de apagar dados, rollback de falha na transação local e preservação do controle de transação externa pelo chamador."
+    remaining:
+      - "Executar e validar o DDL standalone em uma base Firebird; o script não foi executado neste ambiente."
+    files:
+      - "rftrib/src/uRFTRIBSaida.pas"
+      - "rftrib/tests/TesteRFTRIBSaida.dpr"
+      - "rftrib/sql/create_rftrib_nfe_item_firebird.sql"
+      - "rftrib/src/uRFTRIBPersistencia.pas"
+      - "rftrib/tests/TesteRFTRIBPersistencia.dpr"
+    verification: "Delphi 11 Win32: testes focados de saída e persistência passaram; persistência cobriu gravação por item, grupos opcionais, pRedAliq/pAliqEfet/pDif/vDif, substituição, isolamento entre documentos, transação externa/rollback, validação prévia e rollback de falha. Schema: 43 colunas e restrições testadas em SQLite; Firebird isql não está instalado, então o DDL não foi executado em Firebird."
+pending_tasks:
+  - task_id: "T015"
+    description: "Criar adaptador compatível sem presumir classificação nem atividade do Simples."
+    status: "blocked"
+    blocked_by: ["T006", "T007", "T008", "T011", "T012", "T013", "T014"]
+    notes: "Lookup exato NCM -> cClassTrib existe; NCM ausente/ambíguo gera erro explícito, conforme política confirmada pelo usuário. A sobrecarga simplificada não recebe cClassTrib. O banco V0066 tem ATIVIDADE_SIMPLES_NACIONAL/ATSN_CATIVSN, mas não CNAE nem tabela chamada 000004; o vínculo real não foi confirmado. Um fixture SIMULADO e teste Delphi exercitam os estados válida/ausente sem ser carregados em produção. A integração real continua bloqueada até receber fonte/colunas verificadas."
+    verification: "Delphi 11 Win32: TesteRFTRIBRegime compilou sem hints e passou com o fixture sintético para atividade válida, ausente e CNAE sem mapeamento. Isso valida apenas a simulação de teste, não o adapter de produção."
+    priority: "P1"
+  - task_id: "T016"
+    description: "Integrar a fachada sem mudar assinaturas."
+    status: "blocked"
+    blocked_by: ["T015"]
+    priority: "P1"
+  - task_id: "T018"
+    description: "Adicionar comparação por item, total, grupos e erros."
+    blocked_by: ["T002", "T017"]
+    priority: "P1"
+  - task_id: "T019"
+    description: "Compilar/executar matriz Delphi 10.2–10.4 e validar XML."
+    blocked_by: ["T016", "T018"]
+    priority: "P1"
+  - task_id: "T020"
+    description: "Executar modo sombra e registrar divergências."
+    blocked_by: ["T019"]
+    priority: "P1"
+  - task_id: "T021"
+    description: "Documentar regras cobertas, limitações, hashes, dependências e rollback."
+    blocked_by: ["T019", "T020"]
+    priority: "P1"
+
+untracked_changes: []
+
+traceability_chain:
+  - chain_id: "TRACE-REQ-001-T001"
+    requirement: "REQ-001"
+    plan_phase: "Phase-1"
+    plan_item: "1.1"
+    tasks: ["T001"]
+    files:
+      - "rftrib/compatibility-contract.md"
+    status: "complete"
+  - chain_id: "TRACE-REQ-002-T001"
+    requirement: "REQ-002"
+    plan_phase: "Phase-1"
+    plan_item: "1.1"
+    tasks: ["T001"]
+    files:
+      - "rftrib/compatibility-contract.md"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T003"
+    requirement: "REQ-003"
+    plan_phase: "Phase-2"
+    plan_item: "2.1"
+    tasks: ["T003"]
+    files:
+      - "rftrib/src/uRFTRIBRepositorio.pas"
+      - "rftrib/tests/TesteRFTRIBRepositorio.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T003"
+    requirement: "REQ-005"
+    plan_phase: "Phase-2"
+    plan_item: "2.1"
+    tasks: ["T003"]
+    files:
+      - "rftrib/tests/TesteRFTRIBRepositorio.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T004"
+    requirement: "REQ-003"
+    plan_phase: "Phase-2"
+    plan_item: "2.2"
+    tasks: ["T004"]
+    files:
+      - "rftrib/src/uRFTRIBDecimal.pas"
+      - "rftrib/tests/TesteRFTRIBDecimal.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-004-T004"
+    requirement: "REQ-004"
+    plan_phase: "Phase-2"
+    plan_item: "2.2"
+    tasks: ["T004"]
+    files:
+      - "rftrib/tests/TesteRFTRIBDecimal.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T004"
+    requirement: "REQ-005"
+    plan_phase: "Phase-2"
+    plan_item: "2.2"
+    tasks: ["T004"]
+    files:
+      - "rftrib/tests/TesteRFTRIBDecimal.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T005"
+    requirement: "REQ-003"
+    plan_phase: "Phase-2"
+    plan_item: "2.2"
+    tasks: ["T005"]
+    files:
+      - "rftrib/src/uRFTRIBAvaliadorExpressao.pas"
+      - "rftrib/tests/TesteRFTRIBAvaliadorExpressao.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-004-T005"
+    requirement: "REQ-004"
+    plan_phase: "Phase-2"
+    plan_item: "2.2"
+    tasks: ["T005"]
+    files:
+      - "rftrib/tests/TesteRFTRIBAvaliadorExpressao.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T005"
+    requirement: "REQ-005"
+    plan_phase: "Phase-2"
+    plan_item: "2.2"
+    tasks: ["T005"]
+    files:
+      - "rftrib/tests/TesteRFTRIBAvaliadorExpressao.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T006"
+    requirement: "REQ-003"
+    plan_phase: "Phase-3"
+    plan_item: "3.1"
+    tasks: ["T006"]
+    files:
+      - "rftrib/src/uRFTRIBClassificacao.pas"
+      - "rftrib/tests/TesteRFTRIBClassificacao.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T006"
+    requirement: "REQ-005"
+    plan_phase: "Phase-3"
+    plan_item: "3.1"
+    tasks: ["T006"]
+    files:
+      - "rftrib/tests/TesteRFTRIBClassificacao.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T007"
+    requirement: "REQ-003"
+    plan_phase: "Phase-3"
+    plan_item: "3.1"
+    tasks: ["T007"]
+    files:
+      - "rftrib/src/uRFTRIBBaseCalculo.pas"
+      - "rftrib/tests/TesteRFTRIBBaseCalculo.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T007"
+    requirement: "REQ-005"
+    plan_phase: "Phase-3"
+    plan_item: "3.1"
+    tasks: ["T007"]
+    files:
+      - "rftrib/tests/TesteRFTRIBBaseCalculo.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T011"
+    requirement: "REQ-003"
+    plan_phase: "Phase-4"
+    plan_item: "4.1"
+    tasks: ["T011"]
+    files:
+      - "rftrib/src/uRFTRIBSimplesNacional.pas"
+      - "rftrib/tests/TesteRFTRIBSimplesNacional.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T011"
+    requirement: "REQ-005"
+    plan_phase: "Phase-4"
+    plan_item: "4.1"
+    tasks: ["T011"]
+    files:
+      - "rftrib/tests/TesteRFTRIBSimplesNacional.dpr"
+    status: "partial"
+  - chain_id: "TRACE-REQ-003-T017"
+    requirement: "REQ-003"
+    plan_phase: "Phase-7"
+    plan_item: "7.1"
+    tasks: ["T017"]
+    files:
+      - "paridade/teste_paridade_delphi_java.py"
+      - "paridade/test_parity_harness.py"
+    status: "partial"
+  - chain_id: "TRACE-REQ-005-T017"
+    requirement: "REQ-005"
+    plan_phase: "Phase-7"
+    plan_item: "7.1"
+    tasks: ["T017"]
+    files:
+      - "paridade/test_parity_harness.py"
+    status: "partial"
+
+validation:
+  passed: false
+  errors: []
+  warnings:
+    - "T001 é somente documental; ainda não valida paridade nem compilação."
+    - "JDK 25.0.5.1 foi instalado para corresponder ao requisito dos repositórios oficiais; passaram 20 testes unitários Simples e 3 testes backend."
+    - "A base oficial foi gerada de forma isolada pelas 74 migrações Flyway até v0074; NCM 87033200 e classificação 510002 não estão vigentes nas datas dos casos históricos."
+    - "Os casos backend Simples, MEI e diferimento executados anteriormente pertencem ao checkout local antigo e não foram encontrados na main oficial corrente; falta uma fixture oficial MEI."
+    - "T002 foi aceita como completa apenas para o subconjunto oficial comprovado; a paridade plena continua fora do escopo atual."
+    - "Foi localizado Delphi 11 (compiler 35.0), mas não Delphi 10.2–10.4; a matriz-alvo ainda requer validação no ambiente Smart_System."
+    - "T003 compilou e executou no Delphi 11 contra cópia da base oficial v0074; Delphi 10.2–10.4 continuam sem validação."
+    - "T004 compilou sem warnings e passou os testes de arredondamento no Delphi 11; a matriz Delphi 10.2–10.4 continua pendente."
+    - "T005 passou no Delphi 11 com expressões v0074 e casos explícitos de erro; a matriz Delphi 10.2–10.4 ainda não foi executada."
+    - "T006 passou no Delphi 11 com classificação/CST, vigências, alíquotas oficiais e formas de aplicação; a matriz Delphi 10.2–10.4 ainda não foi executada."
+    - "T007 compilou e passou os testes de catálogo/base no Delphi 11; o teste focado não exige nem consultou a base v0074. Delphi 10.2–10.4 continua sem validação."
+    - "T011 compilou e passou três fixtures unitárias oficiais do Simples (CRT 1/2/3) no Delphi 11. A engine requer parâmetros já resolvidos; resolução/roteamento é T012 e não há fixture de integração MEI."
+    - "T017 passou oito regressões Python focadas; não executou a bateria Delphi/Java de produção."
+    - "T009 está parcial: redução requer percentual previamente resolvido; diferimento, monofasia, desoneração, compra governamental e integração dos demais casos IS continuam pendentes."
+    - "T010: persistência compilou e passou no Delphi 11 com FireDAC/SQLite, incluindo pRedAliq/pAliqEfet; isso não substitui a validação do DDL e dos parâmetros numéricos contra Firebird real."
+  blocking_issues: []

@@ -1,0 +1,168 @@
+metadata:
+  generated: "2026-12-01"
+  source_plan: "rftrib/plan.md"
+  target_tasks: "rftrib/plan.md (tarefas inline)"
+
+summary:
+  total_plan_items: 17
+  covered_plan_items: 17
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 21
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Contrato simplificado e critérios de aceite"
+    items:
+      - item_id: "1.1"
+        description: "Inventariar a API que não pode quebrar."
+        tasks: ["T001"]
+      - item_id: "1.2"
+        description: "Congelar cenários de referência e erros esperados."
+        tasks: ["T002"]
+  - phase_id: "Phase-2"
+    phase_name: "Fundação de dados e aritmética"
+    items:
+      - item_id: "2.1"
+        description: "Repositórios e contrato de banco."
+        tasks: ["T003"]
+      - item_id: "2.2"
+        description: "Decimal, arredondamento e expressões."
+        tasks: ["T004", "T005"]
+  - phase_id: "Phase-3"
+    phase_name: "Regime regular"
+    items:
+      - item_id: "3.1"
+        description: "Classificação, alíquotas e base."
+        tasks: ["T006", "T007"]
+      - item_id: "3.2"
+        description: "Cálculo CBS/IBS/IS e tratamentos."
+        tasks: ["T008", "T009"]
+      - item_id: "3.3"
+        description: "Grupos, totalizadores e persistência."
+        tasks: ["T010"]
+  - phase_id: "Phase-4"
+    phase_name: "Simples Nacional"
+    items:
+      - item_id: "4.1"
+        description: "Motor Simples independente do adapter legado."
+        tasks: ["T011"]
+      - item_id: "4.2"
+        description: "Roteamento de CRT e tpRegimeIBSCBS."
+        tasks: ["T012"]
+  - phase_id: "Phase-5"
+    phase_name: "Módulos especializados e documentos"
+    items:
+      - item_id: "5.1"
+        description: "IS e validações fiscais."
+        tasks: ["T013"]
+      - item_id: "5.2"
+        description: "NFS-e, NBS e pedágio."
+        tasks: ["T014"]
+  - phase_id: "Phase-6"
+    phase_name: "Fachada e integração"
+    items:
+      - item_id: "6.1"
+        description: "Adaptador de entrada e saída."
+        tasks: ["T015"]
+      - item_id: "6.2"
+        description: "Integração gradual."
+        tasks: ["T016"]
+  - phase_id: "Phase-7"
+    phase_name: "Paridade, compilação e XML"
+    items:
+      - item_id: "7.1"
+        description: "Harness confiável e regressões."
+        tasks: ["T017", "T018"]
+      - item_id: "7.2"
+        description: "Matriz Delphi e XML."
+        tasks: ["T019"]
+  - phase_id: "Phase-8"
+    phase_name: "Liberação controlada"
+    items:
+      - item_id: "8.1"
+        description: "Piloto e rollback."
+        tasks: ["T020"]
+      - item_id: "8.2"
+        description: "Fechamento de escopo e documentação."
+        tasks: ["T021"]
+
+missing_plan_items: []
+orphan_tasks: []
+
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-001", "REQ-002"]
+    tasks: ["T001"]
+    full_trace: "REQ-001,REQ-002 -> Phase-1.1 -> T001"
+  - plan_item: "1.2"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T002"]
+    full_trace: "REQ-003,REQ-005 -> Phase-1.2 -> T002"
+  - plan_item: "2.1"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T003"]
+    full_trace: "REQ-003,REQ-005 -> Phase-2.1 -> T003"
+  - plan_item: "2.2"
+    source_requirements: ["REQ-003", "REQ-004", "REQ-005"]
+    tasks: ["T004", "T005"]
+    full_trace: "REQ-003,REQ-004,REQ-005 -> Phase-2.2 -> T004,T005"
+  - plan_item: "3.1"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T006", "T007"]
+    full_trace: "REQ-003,REQ-005 -> Phase-3.1 -> T006,T007"
+  - plan_item: "3.2"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T008", "T009"]
+    full_trace: "REQ-003,REQ-005 -> Phase-3.2 -> T008,T009"
+  - plan_item: "3.3"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T010"]
+    full_trace: "REQ-003,REQ-005 -> Phase-3.3 -> T010"
+  - plan_item: "4.1"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T011"]
+    full_trace: "REQ-003,REQ-005 -> Phase-4.1 -> T011"
+  - plan_item: "4.2"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-005"]
+    tasks: ["T012"]
+    full_trace: "REQ-002,REQ-003,REQ-005 -> Phase-4.2 -> T012"
+  - plan_item: "5.1"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T013"]
+    full_trace: "REQ-003,REQ-005 -> Phase-5.1 -> T013"
+  - plan_item: "5.2"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T014"]
+    full_trace: "REQ-003,REQ-005 -> Phase-5.2 -> T014"
+  - plan_item: "6.1"
+    source_requirements: ["REQ-001", "REQ-002"]
+    tasks: ["T015"]
+    full_trace: "REQ-001,REQ-002 -> Phase-6.1 -> T015"
+  - plan_item: "6.2"
+    source_requirements: ["REQ-002", "REQ-003"]
+    tasks: ["T016"]
+    full_trace: "REQ-002,REQ-003 -> Phase-6.2 -> T016"
+  - plan_item: "7.1"
+    source_requirements: ["REQ-003", "REQ-005"]
+    tasks: ["T017", "T018"]
+    full_trace: "REQ-003,REQ-005 -> Phase-7.1 -> T017,T018"
+  - plan_item: "7.2"
+    source_requirements: ["REQ-004", "REQ-005"]
+    tasks: ["T019"]
+    full_trace: "REQ-004,REQ-005 -> Phase-7.2 -> T019"
+  - plan_item: "8.1"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-005"]
+    tasks: ["T020"]
+    full_trace: "REQ-002,REQ-003,REQ-005 -> Phase-8.1 -> T020"
+  - plan_item: "8.2"
+    source_requirements: ["REQ-001", "REQ-003", "REQ-004", "REQ-005"]
+    tasks: ["T021"]
+    full_trace: "REQ-001,REQ-003,REQ-004,REQ-005 -> Phase-8.2 -> T021"
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "As tarefas estão inline em rftrib/plan.md; ainda não foram executadas."
